@@ -5,6 +5,7 @@
 ## 目录
 
 - [本地运行](#本地运行)
+- [打包为 Windows exe](#打包为-windows-exe)
 - [上传项目到 GitHub（一步步）](#上传项目到-github一步步)
 - [AutoDL 云 GPU 训练（一步步）](#autodl-云-gpu-训练一步步)
 - [已实现功能](#已实现功能对照设计文档)
@@ -24,6 +25,23 @@ python main.py
 
 - 首次启动自动生成 `config/config.yaml`、`workspace/` 目录与默认管理员 **admin / admin123**（登录后可在设置中修改）。
 - 首次使用 AI 标注/训练时会自动下载预训练模型（如 `yolo11n.pt`，来源为 ultralytics 官方 GitHub Releases）。
+
+---
+
+## 打包为 Windows exe
+
+用 PyInstaller 生成免 Python 环境的可执行程序（文件夹模式，首次约 1~1.5GB，因为内置了 PyTorch 等依赖）：
+
+```bash
+venv\Scripts\activate
+pip install pyinstaller
+python -m PyInstaller YOLO_Platform.spec --noconfirm --clean
+```
+
+产物在 `dist/YOLO_Platform/` 目录，双击 `YOLO_Platform.exe` 启动。
+- 数据（数据集/模型/配置/日志）保存在 **exe 所在目录** 下的 `workspace/`、`config/`、`logs/` 中，整个文件夹可以整体拷贝到别的电脑使用。
+- 模型权重 *.pt 不会打进包里，首次使用 AI 标注/训练时自动下载。
+- 重新打包前建议先清理：`rmdir /s /q build`、`rmdir /s /q dist`。
 
 ---
 

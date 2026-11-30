@@ -9,7 +9,8 @@ from pathlib import Path
 
 
 def main():
-    project_root = Path(__file__).resolve().parent
+    from core.config import app_root
+    project_root = app_root()
     os.chdir(project_root)
     if str(project_root) not in sys.path:
         sys.path.insert(0, str(project_root))

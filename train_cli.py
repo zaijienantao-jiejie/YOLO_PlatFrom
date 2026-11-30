@@ -22,7 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from core import logger as logger_mod
-from core.config import ConfigManager
+from core.config import ConfigManager, app_root
 from core.dependencies import torch_device_info
 from services.train_core import run_training, ensure_task_suffix
 
@@ -47,8 +47,7 @@ def main():
     ap.add_argument("--list-datasets", action="store_true", help="列出平台数据集后退出")
     args = ap.parse_args()
 
-    project_root = Path(__file__).resolve().parent
-    cm = ConfigManager(project_root)
+    cm = ConfigManager(app_root())
     cm.load()
     logger_mod.setup_logging(cm.logs_root, cm.config.app.log_level)
 

@@ -1,11 +1,19 @@
 # -*- coding: utf-8 -*-
 """配置管理系统：数据类 + YAML 持久化（配置驱动，所有参数可改 config/config.yaml）"""
+import sys
 import threading
 from dataclasses import dataclass, field, fields, is_dataclass, asdict
 from pathlib import Path
 from typing import List, Dict, Optional
 
 import yaml
+
+
+def app_root() -> Path:
+    """应用根目录：开发环境为项目目录；打包为 exe 后为 exe 所在目录"""
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent.parent
 
 
 @dataclass
@@ -119,7 +127,7 @@ class ConfigManager:
     _lock = threading.Lock()
 
     def __init__(self, project_root: Path = None):
-        self.project_root = Path(project_root) if project_root else Path(__file__).resolve().parent.parent
+        self.project_root = Path(project_root) if project_root else app_root()
         self.config_path = self.project_root / "config" / "config.yaml"
         self.config = Config()
 
